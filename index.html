@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Medical Knowledge Studio v11.1</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/folder.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="app-header">
+  <div>
+    <div class="app-title">Medical Knowledge Studio</div>
+    <div class="app-subtitle">v11.1 App UI</div>
+  </div>
+  <button id="saveNowBtn" class="small-btn save-pill">保存</button>
+</header>
+
+<nav class="tabs" aria-label="Main navigation">
+  <button data-tab="study" class="active"><span>🏠</span><b>学習</b></button>
+  <button data-tab="edit"><span>＋</span><b>カード</b></button>
+  <button data-tab="folders"><span>📁</span><b>フォルダ</b></button>
+  <button data-tab="search"><span>🔎</span><b>検索</b></button>
+  <button data-tab="stats"><span>📊</span><b>統計</b></button>
+  <button data-tab="backup"><span>☁️</span><b>保存</b></button>
+</nav>
+
+<main>
+<section id="study" class="tab-panel active">
+  <div class="home-hero">
+    <div>
+      <div class="eyebrow">Today</div>
+      <h1>医学知識を復習</h1>
+      <p>画像・PDF・音声つきカードを、フォルダやタグからすぐに学習できます。</p>
+    </div>
+    <div class="hero-badge">MKS</div>
+  </div>
+  <div class="toolbar glass-toolbar">
+    <select id="studyFolder"></select>
+    <button id="dueOnlyBtn">今日の復習</button>
+    <button id="shuffleBtn">ランダム</button>
+  </div>
+  <div id="studyCard" class="study-card">
+    <p class="muted">カードを作成するとここに表示されます。</p>
+  </div>
+  <div class="study-actions">
+    <button id="prevCardBtn">前</button>
+    <button id="flipBtn">裏を見る</button>
+    <button id="nextCardBtn">次</button>
+  </div>
+  <div class="rating-row">
+    <button data-rate="1">忘れた</button>
+    <button data-rate="2">難しい</button>
+    <button data-rate="3">普通</button>
+    <button data-rate="4">簡単</button>
+  </div>
+</section>
+
+<section id="edit" class="tab-panel">
+  <div class="grid two">
+    <div class="panel">
+      <h2>カード作成・編集</h2>
+      <input id="cardId" type="hidden">
+      <label>種類
+        <select id="cardType">
+          <option value="knowledge">知識カード</option>
+          <option value="case">症例カード</option>
+          <option value="paper">論文メモ</option>
+        </select>
+      </label>
+      <label>タイトル<input id="titleInput" placeholder="例：ALT皮弁の血管茎"></label>
+      <label>フォルダ<select id="folderInput"></select></label>
+      <label>タグ<input id="tagsInput" placeholder="ALT, 頭頸部, 解剖"></label>
+      <label>表テキスト<textarea id="frontText" rows="5"></textarea></label>
+      <label>表メディア<input id="frontMedia" type="file" multiple accept="image/*,audio/*,video/*,application/pdf"></label>
+      <div id="frontPreview" class="preview-list"></div>
+      <label>裏テキスト<textarea id="backText" rows="5"></textarea></label>
+      <label>裏メディア<input id="backMedia" type="file" multiple accept="image/*,audio/*,video/*,application/pdf"></label>
+      <div id="backPreview" class="preview-list"></div>
+      <label>メモ・参考文献<textarea id="memoInput" rows="4" placeholder="DOI、PubMed、教科書ページなど"></textarea></label>
+      <div class="button-row">
+        <button id="newCardBtn">新規</button>
+        <button id="saveCardBtn" class="primary">カード保存</button>
+        <button id="deleteCardBtn" class="danger">削除</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>カード一覧</h2>
+      <div id="cardList" class="list"></div>
+    </div>
+  </div>
+</section>
+
+<section id="folders" class="tab-panel">
+  <div class="grid two">
+    <div class="panel">
+      <h2>フォルダ</h2>
+      <label>親フォルダ<select id="parentFolder"></select></label>
+      <label>新しいフォルダ名<input id="newFolderName" placeholder="例：形成外科/頭頸部"></label>
+      <button id="addFolderBtn" class="primary">子フォルダ作成</button>
+      <div id="folderTree" class="folder-tree"></div>
+    </div>
+    <div class="panel">
+      <h2>カード移動</h2>
+      <label>移動するカード<select id="moveCardSelect"></select></label>
+      <label>移動先<select id="moveFolderSelect"></select></label>
+      <button id="moveCardBtn">移動</button>
+    </div>
+  </div>
+</section>
+
+<section id="search" class="tab-panel">
+  <div class="toolbar">
+    <input id="searchInput" placeholder="全文検索、タグ、フォルダ名">
+    <select id="mediaFilter">
+      <option value="all">すべて</option>
+      <option value="image">画像あり</option>
+      <option value="pdf">PDFあり</option>
+      <option value="audio">音声あり</option>
+      <option value="video">動画あり</option>
+    </select>
+  </div>
+  <div id="searchResults" class="list"></div>
+</section>
+
+<section id="stats" class="tab-panel">
+  <div id="statsBox" class="stats-grid"></div>
+</section>
+
+<section id="backup" class="tab-panel">
+  <div class="panel">
+    <h2>iCloud Drive用バックアップ</h2>
+    <p>バックアップを書き出して、iCloud DriveのMedicalKnowledgeStudioフォルダに保存してください。別端末ではそのファイルを読み込むと復元できます。</p>
+    <div class="button-row">
+      <button id="exportJsonBtn">JSON書き出し</button>
+      <button id="exportZipBtn" class="primary">ZIPバックアップ作成</button>
+    </div>
+    <label>バックアップ読み込み<input id="importBackupInput" type="file" accept=".json,.zip,application/json,application/zip"></label>
+    <div id="backupInfo" class="backup-info"></div>
+  </div>
+</section>
+</main>
+
+<div id="viewer" class="viewer hidden">
+  <button id="closeViewer">閉じる</button>
+  <div id="viewerContent"></div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/media.js"></script>
+<script src="js/folders.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/review.js"></script>
+<script src="js/search.js"></script>
+<script src="js/statistics.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/app.js"></script>
+</div>
+</body>
+</html>

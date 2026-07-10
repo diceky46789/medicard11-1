@@ -1,0 +1,1 @@
+function rateCard(state,rating){const list=getStudyList(state);const c=list[window.studyIndex];if(!c)return;const now=Date.now();const days=rating==1?0:rating==2?1:rating==3?3:7;const prev=c.review||{interval:0,count:0};c.review={lastRating:rating,count:(prev.count||0)+1,interval:days,nextDue:now+days*86400000,lastReviewed:now};}
